@@ -21,8 +21,10 @@ public class Anagram {
     }  
 
     public static boolean isAnagram(String str1, String str2) {
-        str1 = preProcess(str1).trim();
-        str2 = preProcess(str2).trim();
+        str1 = preProcess(str1);
+        str2 = preProcess(str2);
+		str1 = str1.replaceAll(" ", "");
+		str2 = str2.replaceAll(" ", "");
 
 
         if (str1.length() != str2.length()) {
