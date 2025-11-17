@@ -21,8 +21,9 @@ public class Anagram {
     }  
 
     public static boolean isAnagram(String str1, String str2) {
-        str1 = preProcess(str1);
-        str2 = preProcess(str2);
+        str1 = preProcess(str1).trim();
+        str2 = preProcess(str2).trim();
+
 
         if (str1.length() != str2.length()) {
             return false;
@@ -66,7 +67,7 @@ public class Anagram {
 				str = str.substring(0, i) + (char)(str.charAt(i) + 32) + str.substring(i + 1);
 			}
 
-			if (str.charAt(i) == '!' || str.charAt(i) == '?' || str.charAt(i) == '.' || str.charAt(i) == ',' || str.charAt(i) == ';' || str.charAt(i) == ':' || str.charAt(i) == ' ') {
+			if (str.charAt(i) == '!' || str.charAt(i) == '?' || str.charAt(i) == '.' || str.charAt(i) == ',' || str.charAt(i) == ';' || str.charAt(i) == ':') {
 				// remove punctuation
 				str = str.substring(0, i) + str.substring(i + 1);
 				i--; // adjust index since we removed a character
