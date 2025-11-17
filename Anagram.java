@@ -1,7 +1,7 @@
 /** Functions for checking if a given string is an anagram. */
 public class Anagram {
     public static void main(String args[]) {
-        System.out.println(isAnagram("silent","listen"));  
+        System.out.println(isAnagram("aabbcc","abcabc"));  
         System.out.println(isAnagram("William Shakespeare","I am a weakish speller")); 
         System.out.println(isAnagram("Madam Curie","Radium came"));
         System.out.println(isAnagram("Tom Marvolo Riddle","I am Lord Voldemort"));
@@ -53,27 +53,27 @@ public class Anagram {
 
     // FIXED VERSION
     public static String preProcess(String str) {
-        if (str == null || str.length() == 0) {
-            return "";
-        }
+		// Check for null or empty string
+		if (str == null || str.length() == 0) {
+			return "";
+		}
 
-        StringBuilder result = new StringBuilder();
+		str = str.trim();
 
-        for (int i = 0; i < str.length(); i++) {
-            char c = str.charAt(i);
+		for (int i = 0; i < str.length(); i++) {
+			if (str.charAt(i) >= 'A' && str.charAt(i) <= 'Z') {
+				// uppercase to lowercase
+				str = str.substring(0, i) + (char)(str.charAt(i) + 32) + str.substring(i + 1);
+			}
 
-            if (Character.isLetter(c)) {
-                result.append(Character.toLowerCase(c));
-            } 
-            else if (c == ' ') {
-                // preserve spaces exactly
-                result.append(' ');
-            }
-            // ignore all other characters
-        }
-
-        return result.toString();
-    }
+			if (str.charAt(i) == '!' || str.charAt(i) == '?' || str.charAt(i) == '.' || str.charAt(i) == ',' || str.charAt(i) == ';' || str.charAt(i) == ':' || str.charAt(i) == ' ') {
+				// remove punctuation
+				str = str.substring(0, i) + str.substring(i + 1);
+				i--; // adjust index since we removed a character
+			}
+		}
+		return str;
+	} 
 
     public static String randomAnagram(String str) {
         char[] chars = str.toCharArray();
